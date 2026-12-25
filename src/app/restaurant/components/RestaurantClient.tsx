@@ -9,7 +9,6 @@ import { getWhatsAppUrl } from '@/lib/config';
 
 const mealTimes = [
 {
-  icon: '☀️',
   nameFr: 'Petit-déjeuner',
   nameEn: 'Breakfast',
   descFr: 'Un petit-déjeuner riche et naturel pour bien commencer la journée avant vos randonnées. Pain frais, miel local, huile d\'argan, fromages, jus de fruits et thé marocain.',
@@ -18,7 +17,6 @@ const mealTimes = [
   imageAlt: 'Petit-déjeuner marocain traditionnel avec pain msemen, miel, huile d\'argan, olives et thé à la menthe servi sur table en zellige'
 },
 {
-  icon: '🫕',
   nameFr: 'Déjeuner',
   nameEn: 'Lunch',
   descFr: 'Profitez d\'un déjeuner savoureux sur nos terrasses panoramiques avec vue sur les gorges. Tajines marocains, couscous berbère, salades fraîches et plats locaux préparés avec des produits de la région.',
@@ -27,7 +25,6 @@ const mealTimes = [
   imageAlt: 'Tajine marocain traditionnel avec légumes colorés et épices, servi dans plat en terre cuite sur terrasse avec vue gorges'
 },
 {
-  icon: '🌙',
   nameFr: 'Dîner',
   nameEn: 'Dinner',
   descFr: 'Le soir, dégustez notre cuisine berbère dans l\'atmosphère chaleureuse de nos salons marocains. Harira, couscous, méchoui, pastilla et plats traditionnels de la région du Dadès.',
@@ -36,7 +33,6 @@ const mealTimes = [
   imageAlt: 'Dîner berbère traditionnel dans salon marocain avec couscous, tajine et lanterne en laiton, ambiance chaleureuse et tapis colorés'
 },
 {
-  icon: '🍵',
   nameFr: 'Thé marocain',
   nameEn: 'Moroccan tea',
   descFr: 'Le rituel du thé à la menthe est au cœur de l\'hospitalité marocaine. Savourez notre thé marocain sur la terrasse avec une vue imprenable sur les montagnes du Dadès et les gorges.',
@@ -52,14 +48,12 @@ const spaces = [
   nameEn: 'Panoramic terraces',
   descFr: 'Nos terrasses panoramiques offrent une vue splendide sur les Gorges du Dadès. Le cadre idéal pour vos repas en plein air.',
   descEn: 'Our panoramic terraces offer a splendid view of the Dadès Gorges. The ideal setting for your outdoor meals.',
-  icon: '🏔️'
 },
 {
   nameFr: '2 Salons marocains',
   nameEn: '2 Moroccan salons',
   descFr: 'Nos deux salons marocains traditionnels créent une atmosphère chaleureuse et authentique pour vos dîners et moments de détente.',
   descEn: 'Our two traditional Moroccan salons create a warm and authentic atmosphere for your dinners and moments of relaxation.',
-  icon: '🕌'
 }];
 
 
@@ -106,7 +100,6 @@ export default function RestaurantClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {spaces.map((space, i) =>
             <div key={i} className="flex items-center gap-4 bg-card rounded-2xl p-5 border border-border">
-                <span className="text-3xl shrink-0">{space.icon}</span>
                 <div>
                   <h3 className="font-semibold text-foreground">{t(space.nameFr, space.nameEn)}</h3>
                   <p className="text-muted-foreground text-sm mt-1">{t(space.descFr, space.descEn)}</p>
@@ -146,7 +139,6 @@ export default function RestaurantClient() {
                 </div>
                 <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-4xl">{meal.icon}</span>
                   </div>
                   <h2 className="font-display text-2xl md:text-3xl text-foreground mb-4">
                     {t(meal.nameFr, meal.nameEn)}
@@ -166,7 +158,6 @@ export default function RestaurantClient() {
       <section className="py-10 bg-cream-dark">
         <div className="container-wide max-w-2xl mx-auto text-center">
           <div className="bg-card rounded-2xl p-6 border border-border">
-            <span className="text-3xl block mb-3">📋</span>
             <h3 className="font-display text-xl text-foreground mb-3">
               {t('Menu complet bientôt disponible', 'Full menu coming soon')}
             </h3>
@@ -210,17 +201,16 @@ export default function RestaurantClient() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-            { icon: '🌿', fr: 'Produits locaux', en: 'Local products' },
-            { icon: '🫕', fr: 'Tajines traditionnels', en: 'Traditional tajines' },
-            { icon: '🍞', fr: 'Pain fait maison', en: 'Homemade bread' },
-            { icon: '🫒', fr: 'Huile d\'argan', en: 'Argan oil' },
-            { icon: '🍯', fr: 'Miel local', en: 'Local honey' },
-            { icon: '🌶️', fr: 'Épices du Dadès', en: 'Dadès spices' },
-            { icon: '🍵', fr: 'Thé à la menthe', en: 'Mint tea' },
-            { icon: '🫐', fr: 'Fruits de saison', en: 'Seasonal fruits' }].
+            { fr: 'Produits locaux', en: 'Local products' },
+            { fr: 'Tajines traditionnels', en: 'Traditional tajines' },
+            { fr: 'Pain fait maison', en: 'Homemade bread' },
+            { fr: 'Huile d\'argan', en: 'Argan oil' },
+            { fr: 'Miel local', en: 'Local honey' },
+            { fr: 'Épices du Dadès', en: 'Dadès spices' },
+            { fr: 'Thé à la menthe', en: 'Mint tea' },
+            { fr: 'Fruits de saison', en: 'Seasonal fruits' }].
             map((item, i) =>
             <div key={i} className="bg-card rounded-xl p-4 border border-border flex items-center gap-3 hover:border-primary/30 transition-colors">
-                <span className="text-2xl shrink-0">{item.icon}</span>
                 <span className="text-sm text-foreground font-medium">{t(item.fr, item.en)}</span>
               </div>
             )}

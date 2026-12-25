@@ -24,7 +24,6 @@ function useScrollAnim() {
 const activities = [
 {
   id: 'monkey-fingers',
-  emoji: '🦶',
   nameFr: 'Monkey Fingers (Doigts de singe)',
   nameEn: 'Monkey Fingers',
   descFr: 'L\'attraction naturelle la plus emblématique des Gorges du Dadès. Ces formations rocheuses spectaculaires, sculptées par l\'érosion au fil des millénaires, offrent un spectacle visuel unique. L\'auberge se situe à seulement 1 minute à pied de ce site exceptionnel.',
@@ -41,7 +40,6 @@ const activities = [
 },
 {
   id: 'randonnees',
-  emoji: '🥾',
   nameFr: 'Randonnées dans les Gorges',
   nameEn: 'Gorges Hiking',
   descFr: 'L\'auberge est le point de départ idéal pour de nombreuses randonnées dans les Gorges du Dadès et les montagnes environnantes. Découvrez des paysages à couper le souffle, des villages berbères et une nature préservée. Des guides locaux sont disponibles pour vous accompagner.',
@@ -56,7 +54,6 @@ const activities = [
 },
 {
   id: 'vtt',
-  emoji: '🚵',
   nameFr: 'Location de VTT',
   nameEn: 'VTT Rental',
   descFr: 'Explorez les gorges et la vallée du Dadès à vélo tout terrain. Une façon active et ludique de découvrir les paysages environnants, les villages et les points de vue panoramiques. Les vélos sont disponibles à la location directement à l\'auberge.',
@@ -71,7 +68,6 @@ const activities = [
 },
 {
   id: 'vallee',
-  emoji: '🏔️',
   nameFr: 'Découverte de la Vallée',
   nameEn: 'Valley Discovery',
   descFr: 'Partez à la découverte de la magnifique vallée du Dadès, ses palmeraies, ses villages berbères traditionnels, ses kasbahs et ses paysages d\'une beauté saisissante. Une immersion totale dans la culture et les traditions locales.',
@@ -162,15 +158,12 @@ export default function HikesClient() {
       <div className="bg-primary/10 border-y border-primary/20 py-4">
         <div className="container-wide flex flex-wrap justify-center gap-8 text-sm">
           <div className="flex items-center gap-2 text-foreground font-medium">
-            <span className="text-primary">📍</span>
             {t('Monkey Fingers à 1 min à pied', 'Monkey Fingers 1 min walk')}
           </div>
           <div className="flex items-center gap-2 text-foreground font-medium">
-            <span className="text-primary">🚵</span>
             {t('VTT : 80 Dh/jour/personne', 'VTT: 80 Dh/day/person')}
           </div>
           <div className="flex items-center gap-2 text-foreground font-medium">
-            <span className="text-primary">🥾</span>
             {t('Guides locaux disponibles', 'Local guides available')}
           </div>
         </div>
@@ -226,7 +219,6 @@ export default function HikesClient() {
 
                 <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-4xl">{activity.emoji}</span>
                     {activity.highlightFr &&
                   <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
                         {t(activity.highlightFr, activity.highlightEn || '')}

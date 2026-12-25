@@ -12,13 +12,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <AppLogo size={44} />
-              <div>
-                <p className="font-display font-semibold text-lg tracking-wide uppercase text-white">
-                  AUBERGE MIGUIRNE
-                </p>
-                <p className="font-display italic text-primary text-sm">"Chez Ali"</p>
-              </div>
+              <AppLogo src="/assets/images/logo-complet.png" size={140} />
             </div>
             <p className="text-white/60 text-sm leading-relaxed max-w-xs mb-6">
               Une adresse authentique au cœur des Gorges du Dadès. Km 14, Route des Gorges du Dadès, 45150 Boumalne Dadès, Province de Tinghir, Maroc.

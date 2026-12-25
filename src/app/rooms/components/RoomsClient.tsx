@@ -121,7 +121,7 @@ export default function RoomsClient() {
 
                 {room.note &&
               <div className="bg-primary/10 border border-primary/20 rounded-xl p-3 mb-6 text-sm text-primary font-medium">
-                    ℹ️ {t(room.note.fr, room.note.en)}
+                    {t(room.note.fr, room.note.en)}
                   </div>
               }
 
@@ -159,17 +159,16 @@ export default function RoomsClient() {
           <h2 className="font-display text-3xl text-foreground text-center mb-10">{t('Services inclus', 'Included services')}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-            { icon: '🛁', fr: 'Salle de bain privée', en: 'Private bathroom' },
-            { icon: '🌡️', fr: 'Eau chaude', en: 'Hot water' },
-            { icon: '📶', fr: 'Wi-Fi gratuit', en: 'Free Wi-Fi' },
-            { icon: '🏔️', fr: 'Vue montagne', en: 'Mountain view' },
-            { icon: '🎨', fr: 'Décoration berbère', en: 'Berber decoration' },
-            { icon: '❄️', fr: 'Climatisation*', en: 'Air conditioning*' },
-            { icon: '🔥', fr: 'Chauffage d\'appoint', en: 'Extra heating' },
-            { icon: '🍵', fr: 'Petit-déjeuner', en: 'Breakfast' }].
+            { fr: 'Salle de bain privée', en: 'Private bathroom' },
+            { fr: 'Eau chaude', en: 'Hot water' },
+            { fr: 'Wi-Fi gratuit', en: 'Free Wi-Fi' },
+            { fr: 'Vue montagne', en: 'Mountain view' },
+            { fr: 'Décoration berbère', en: 'Berber decoration' },
+            { fr: 'Climatisation*', en: 'Air conditioning*' },
+            { fr: 'Chauffage d\'appoint', en: 'Extra heating' },
+            { fr: 'Petit-déjeuner', en: 'Breakfast' }].
             map((item, i) =>
             <div key={i} className="bg-card rounded-xl p-4 border border-border flex items-center gap-3">
-                <span className="text-2xl">{item.icon}</span>
                 <span className="text-sm text-foreground font-medium">{t(item.fr, item.en)}</span>
               </div>
             )}

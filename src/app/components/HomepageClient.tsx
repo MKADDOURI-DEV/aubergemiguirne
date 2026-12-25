@@ -316,7 +316,7 @@ export default function HomepageClient() {
               </div>
               {/* Floating badge */}
               <div className="absolute -bottom-4 -right-4 glass-card-light rounded-2xl p-4 shadow-xl border border-border animate-float">
-                <p className="font-display font-semibold text-foreground text-lg">4.7 ★</p>
+                <p className="font-display font-semibold text-foreground text-lg">4.7/5</p>
                 <p className="text-muted-foreground text-xs">386 {t('avis', 'reviews')}</p>
               </div>
             </div>
@@ -448,16 +448,15 @@ export default function HomepageClient() {
           {/* Features grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
             {[
-            { icon: '🦶', titleFr: 'Monkey Fingers', titleEn: 'Monkey Fingers', descFr: '1 min à pied de l\'auberge', descEn: '1 min walk from the lodge' },
-            { icon: '🚵', titleFr: 'Location VTT', titleEn: 'VTT Rental', descFr: '80 Dh / jour / personne', descEn: '80 Dh / day / person' },
-            { icon: '🏔️', titleFr: 'Randonnées guidées', titleEn: 'Guided hikes', descFr: 'Guides locaux disponibles', descEn: 'Local guides available' }].
+            { titleFr: 'Monkey Fingers', titleEn: 'Monkey Fingers', descFr: '1 min à pied de l\'auberge', descEn: '1 min walk from the lodge' },
+            { titleFr: 'Location VTT', titleEn: 'VTT Rental', descFr: '80 Dh / jour / personne', descEn: '80 Dh / day / person' },
+            { titleFr: 'Randonnées guidées', titleEn: 'Guided hikes', descFr: 'Guides locaux disponibles', descEn: 'Local guides available' }].
             map((item, i) =>
             <div
               key={i}
               className="glass-card-dark rounded-xl p-5 border border-white/10"
               style={{ transitionDelay: `${200 + i * 100}ms` }}>
               
-                <span className="text-3xl block mb-3">{item.icon}</span>
                 <h3 className="text-white font-semibold mb-1">{t(item.titleFr, item.titleEn)}</h3>
                 <p className="text-white/60 text-sm">{t(item.descFr, item.descEn)}</p>
               </div>
@@ -501,10 +500,10 @@ export default function HomepageClient() {
               </p>
               <div className="grid grid-cols-2 gap-3 mb-8">
                 {[
-                { fr: '☀️ Petit-déjeuner riche', en: '☀️ Rich breakfast' },
-                { fr: '🫕 Tajines traditionnels', en: '🫕 Traditional tajines' },
-                { fr: '🍵 Thé marocain', en: '🍵 Moroccan tea' },
-                { fr: '🌙 Dîner berbère', en: '🌙 Berber dinner' }].
+                { fr: 'Petit-déjeuner riche', en: 'Rich breakfast' },
+                { fr: 'Tajines traditionnels', en: 'Traditional tajines' },
+                { fr: 'Thé marocain', en: 'Moroccan tea' },
+                { fr: 'Dîner berbère', en: 'Berber dinner' }].
                 map((item, i) =>
                 <div key={i} className="flex items-center gap-2 text-sm text-foreground">
                     <span>{t(item.fr, item.en)}</span>

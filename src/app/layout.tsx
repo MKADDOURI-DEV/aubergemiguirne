@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Auberge Miguirne "Chez Ali" — Gorges du Dadès',
     description: 'Une adresse authentique au cœur des Gorges du Dadès. Hébergement berbère, cuisine marocaine, randonnées, piscine.',
-    images: [{ url: '/assets/images/app_logo.png', width: 1200, height: 630 }],
+    images: [{ url: '/assets/images/logo-complet.png', width: 770, height: 553 }],
     type: 'website',
     locale: 'fr_FR',
   },

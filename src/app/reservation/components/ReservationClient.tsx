@@ -318,7 +318,7 @@ export default function ReservationClient() {
 
                 {/* Note */}
                 <div className="bg-primary/5 border border-primary/15 rounded-2xl p-5 text-sm text-muted-foreground">
-                  <p className="font-medium text-foreground mb-1">ℹ️ {t('Information', 'Information')}</p>
+                  <p className="font-medium text-foreground mb-1">{t('Information', 'Information')}</p>
                   <p>{t('Les disponibilités vous seront confirmées par email ou WhatsApp. Aucun paiement n\'est requis à ce stade.', 'Availability will be confirmed by email or WhatsApp. No payment is required at this stage.')}</p>
                 </div>
               </div>
