@@ -93,7 +93,7 @@ export default function HikesClient() {
   const [inquiryActivity, setInquiryActivity] = useState<string | null>(null);
   const [formData, setFormData] = useState({ nom: '', email: '', telephone: '', date: '', personnes: '2', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = false;
 
   const heroAnim = useScrollAnim();
   const activitiesAnim = useScrollAnim();
@@ -110,11 +110,19 @@ export default function HikesClient() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-    }, 1000);
+    // Le message part sur le WhatsApp de l'auberge
+    const lignes = [
+      'Demande d\'excursion',
+      inquiryActivity && `Activité: ${inquiryActivity}`,
+      formData.nom && `Nom: ${formData.nom}`,
+      formData.email && `Email: ${formData.email}`,
+      formData.telephone && `Téléphone: ${formData.telephone}`,
+      formData.date && `Date: ${formData.date}`,
+      formData.personnes && `Personnes: ${formData.personnes}`,
+      formData.message && `Message: ${formData.message}`
+    ];
+    window.open(getWhatsAppUrl(lignes.filter(Boolean).join('\n')), '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
   };
 
   return (
@@ -364,9 +372,9 @@ export default function HikesClient() {
                 <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg>
                 </div>
-                <h3 className="font-display text-2xl text-foreground mb-3">{t('Demande envoyée !', 'Request sent!')}</h3>
+                <h3 className="font-display text-2xl text-foreground mb-3">{t('Dernière étape', 'One last step')}</h3>
                 <p className="text-muted-foreground text-sm mb-6">
-                  {t('Merci, votre demande a bien été envoyée. Nous vous contacterons prochainement.', 'Thank you, your request has been sent. We will contact you shortly.')}
+                  {t('WhatsApp s\'ouvre avec votre message : appuyez sur Envoyer pour nous le transmettre.', 'WhatsApp opens with your message: press Send to deliver it to us.')}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <a

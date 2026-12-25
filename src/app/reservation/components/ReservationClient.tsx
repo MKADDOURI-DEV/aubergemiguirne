@@ -39,7 +39,7 @@ export default function ReservationClient() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = false;
 
   const t = (fr: string, en: string) => lang === 'fr' ? fr : en;
 
@@ -332,13 +332,10 @@ export default function ReservationClient() {
                 </svg>
               </div>
               <h2 className="font-display text-3xl text-foreground mb-4">
-                {t('Demande envoyée !', 'Request sent!')}
+                {t('Dernière étape', 'One last step')}
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                {t(
-                'Merci, votre demande a bien été envoyée. Nous vous contacterons prochainement pour confirmer les disponibilités et les détails de votre séjour.',
-                'Thank you, your request has been sent. We will contact you shortly to confirm availability and the details of your stay.'
-              )}
+                {t('WhatsApp s\'ouvre avec votre message : appuyez sur Envoyer pour nous le transmettre.', 'WhatsApp opens with your message: press Send to deliver it to us.')}
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
