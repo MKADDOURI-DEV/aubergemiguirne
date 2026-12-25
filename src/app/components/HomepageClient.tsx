@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import BookingBar from '@/components/BookingBar';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import AppImage from '@/components/ui/AppImage';
 import { AUBERGE_CONFIG, getWhatsAppUrl } from '@/lib/config';
@@ -22,50 +23,21 @@ function useScrollAnimation() {
 }
 
 const rooms = [
-{
-  id: 'familiale',
-  name: 'Chambre Familiale',
-  nameEn: 'Family Room',
-  description: 'Salle de bain privative avec eau chaude, belle vue sur les montagnes, décoration berbère typique avec moulures et tapis berbères. Chauffage d\'appoint pour l\'hiver.',
-  descriptionEn: 'Private bathroom with hot water, beautiful mountain views, typical Berber decoration with moldings and Berber rugs. Extra heating for winter.',
-  capacity: 'Famille',
-  features: ['Salle de bain privée', 'Vue montagne', 'Décoration berbère', 'Chauffage d\'appoint', 'Wi-Fi'],
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_43c62365c-1791197402312.png",
-  imageAlt: 'Chambre familiale avec décoration berbère traditionnelle, tapis colorés et vue sur les montagnes du Dadès'
-},
-{
-  id: 'double',
-  name: 'Chambre Double',
-  nameEn: 'Double Room',
-  description: 'Salle de bain privative avec eau chaude, belle vue, décoration berbère typique avec moulures et tapis berbères. Climatisation et chauffage d\'appoint.',
-  descriptionEn: 'Private bathroom with hot water, beautiful view, typical Berber decoration. Air conditioning and extra heating.',
-  capacity: '2 personnes',
-  features: ['Salle de bain privée', 'Vue montagne', 'Climatisation', 'Décoration berbère', 'Wi-Fi'],
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d89f6bf0-1775475165291.png",
-  imageAlt: 'Chambre double lumineuse avec lit double, décoration marocaine et fenêtres donnant sur les gorges du Dadès'
-},
-{
-  id: 'quadruple',
-  name: 'Chambre Quadruple',
-  nameEn: 'Quadruple Room',
-  description: 'Salle de bain privative avec eau chaude, belle vue sur les gorges, décoration berbère typique avec moulures et tapis berbères. Chauffage d\'appoint pour l\'hiver.',
-  descriptionEn: 'Private bathroom with hot water, beautiful gorge views, typical Berber decoration. Extra heating for winter.',
-  capacity: '4 personnes',
-  features: ['Salle de bain privée', 'Vue gorges', 'Décoration berbère', 'Chauffage d\'appoint', 'Wi-Fi'],
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_47b4d5bc7-1791197400999.png",
-  imageAlt: 'Grande chambre quadruple avec quatre lits, motifs berbères aux murs et vue panoramique sur la vallée du Dadès'
-},
-{
-  id: 'suite',
-  name: 'Suite 4 Personnes',
-  nameEn: 'Suite (4 persons)',
-  description: 'Nouvelle chambre quadruple avec décoration berbère raffinée et tous les aménagements nécessaires pour un séjour confortable dans les gorges.',
-  descriptionEn: 'New quadruple room with refined Berber decoration and all amenities for a comfortable stay in the gorges.',
-  capacity: '4 personnes',
-  features: ['Salle de bain privée', 'Vue montagne', 'Décoration berbère raffinée', 'Climatisation', 'Wi-Fi'],
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1068933b0-1784052318635.png",
-  imageAlt: 'Suite luxueuse avec décoration berbère traditionnelle, tapis tissés à la main et vue spectaculaire sur les montagnes'
-}];
+{ id: 'double', name: 'Chambre Double', nameEn: 'Double Room', description: 'Chambre avec un grand lit, salle de bain privative et décoration berbère.', descriptionEn: 'Room with a double bed, private bathroom and Berber decoration.',
+  capacity: '2 personnes', features: ['Salle de bain privée', 'Eau chaude', 'Décoration berbère', 'Wi-Fi'],
+  image: '/assets/images/rooms/double-1.jpg', imageAlt: 'Chambre Double' },
+{ id: 'twin', name: 'Chambre Twin', nameEn: 'Twin Room', description: 'Chambre avec deux lits simples, salle de bain privative et décoration berbère.', descriptionEn: 'Room with two single beds, private bathroom and Berber decoration.',
+  capacity: '2 personnes', features: ['Salle de bain privée', 'Eau chaude', 'Décoration berbère', 'Wi-Fi'],
+  image: '/assets/images/rooms/twin-1.jpg', imageAlt: 'Chambre Twin' },
+{ id: 'quadruple', name: 'Chambre Quadruple', nameEn: 'Quadruple Room', description: 'Chambre pour quatre personnes, salle de bain privative et décoration berbère.', descriptionEn: 'Room for four, private bathroom and Berber decoration.',
+  capacity: '4 personnes', features: ['Salle de bain privée', 'Eau chaude', 'Décoration berbère', 'Wi-Fi'],
+  image: '/assets/images/rooms/quadruple-1.jpg', imageAlt: 'Chambre Quadruple' },
+{ id: 'suite-balcon', name: 'Suite avec Balcon', nameEn: 'Suite with Balcony', description: 'Suite avec salle de bain privative et balcon ouvert sur la vallée.', descriptionEn: 'Suite with private bathroom and a balcony over the valley.',
+  capacity: 'Balcon', features: ['Balcon', 'Salle de bain privée', 'Eau chaude', 'Décoration berbère', 'Wi-Fi'],
+  image: '/assets/images/rooms/suite-balcon-1.jpg', imageAlt: 'Suite avec Balcon' },
+{ id: 'suite', name: 'Suite', nameEn: 'Suite', description: 'Suite spacieuse avec plusieurs couchages et décoration berbère.', descriptionEn: 'Spacious suite with several beds and Berber decoration.',
+  capacity: 'Suite', features: ['Salle de bain privée', 'Eau chaude', 'Décoration berbère', 'Wi-Fi'],
+  image: '/assets/images/rooms/suite-1.jpg', imageAlt: 'Suite' }];
 
 
 const highlights = [
@@ -141,14 +113,11 @@ export default function HomepageClient() {
       <section className="relative min-h-screen flex flex-col justify-end overflow-hidden">
         {/* Background image */}
         <div className="absolute inset-0 z-0">
-          <AppImage
-            src="https://images.unsplash.com/photo-1718406331746-adabb2317081"
-            alt="Vue spectaculaire des Gorges du Dadès au Maroc avec falaises rouges et verdure, atmosphère brumeuse du matin"
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw" />
-          
+          <video
+            className="absolute inset-0 w-full h-full object-cover"
+            src="/videos/hero.mp4"
+            poster="/assets/images/exterieur.jpg"
+            autoPlay muted loop playsInline preload="metadata" />
           {/* Scrim */}
           <div className="absolute inset-0 scrim-full" />
           {/* Noise texture */}
@@ -248,6 +217,11 @@ export default function HomepageClient() {
         </div>
       </section>
 
+      {/* ─── BARRE DE RÉSERVATION ─── */}
+      <div className="container-wide relative z-20 py-6">
+        <BookingBar lang={lang} />
+      </div>
+
       {/* ─── GOOGLE RATING STRIP ─── */}
       <div className="bg-primary text-primary-foreground py-4">
         <div className="container-wide flex flex-wrap items-center justify-center gap-6 text-sm">
@@ -314,7 +288,7 @@ export default function HomepageClient() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="col-span-2 rounded-2xl overflow-hidden h-64 group">
                   <AppImage
-                    src="https://img.rocket.new/generatedImages/rocket_gen_img_4d5ec5d67-1791197401374.png"
+                    src="/assets/images/reception-1.jpg"
                     alt="Terrasse panoramique de l'Auberge Miguirne avec vue sur les falaises rouges des Gorges du Dadès"
                     width={800}
                     height={400}
@@ -323,7 +297,7 @@ export default function HomepageClient() {
                 </div>
                 <div className="rounded-2xl overflow-hidden h-44 group">
                   <AppImage
-                    src="https://img.rocket.new/generatedImages/rocket_gen_img_1936e3407-1774886934994.png"
+                    src="/assets/images/restaurant-1.jpg"
                     alt="Salon marocain traditionnel avec coussins brodés, zellige et lanterne en laiton, ambiance chaleureuse"
                     width={400}
                     height={300}

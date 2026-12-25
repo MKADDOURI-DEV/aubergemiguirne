@@ -1,3 +1,7 @@
+// Moteur de réservation Nozoul
+export const BOOKING_URL =
+  'https://miguirne-chez-ali.nozoul.ma/#/be/6de177a0-60d1-401f-974a-4a1fa041bd51/book';
+
 // Central configuration — modify contact info here
 export const AUBERGE_CONFIG = {
   name: 'Auberge Miguirne',

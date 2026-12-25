@@ -8,94 +8,26 @@ import AppImage from '@/components/ui/AppImage';
 import { getWhatsAppUrl } from '@/lib/config';
 
 const rooms = [
-{
-  id: 'familiale',
-  nameFr: 'Chambre Familiale',
-  nameEn: 'Family Room',
-  descFr: 'Idéale pour les familles, cette chambre offre une salle de bain privative avec eau chaude, une belle vue sur les montagnes et une décoration berbère typique avec moulures, tapis berbères et lumières d\'appoint. Chauffage d\'appoint disponible pour les nuits d\'hiver.',
-  descEn: 'Ideal for families, this room offers a private bathroom with hot water, a beautiful mountain view and typical Berber decoration with moldings, Berber rugs and accent lighting. Extra heating available for winter nights.',
-  capacity: 'Famille',
-  capacityEn: 'Family',
-  features: [
-  { fr: 'Salle de bain privative', en: 'Private bathroom' },
-  { fr: 'Eau chaude', en: 'Hot water' },
-  { fr: 'Vue montagne', en: 'Mountain view' },
-  { fr: 'Décoration berbère', en: 'Berber decoration' },
-  { fr: 'Tapis berbères', en: 'Berber rugs' },
-  { fr: 'Chauffage d\'appoint', en: 'Extra heating' },
-  { fr: 'Wi-Fi', en: 'Wi-Fi' }],
-
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_194422056-1784323686666.png",
-  imageAlt: 'Chambre familiale spacieuse avec décoration berbère traditionnelle, tapis colorés et lumières chaleureuses, vue montagne',
-  note: { fr: 'Enfants de 2 à 12 ans : 200 Dh/enfant en demi-pension', en: 'Children 2 to 12 years: 200 Dh/child half board' }
-},
-{
-  id: 'double',
-  nameFr: 'Chambre Double',
-  nameEn: 'Double Room',
-  descFr: 'Chambre double avec salle de bain privative et eau chaude, belle vue sur les montagnes et la vallée. Décoration berbère typique avec moulures, tapis berbères et lumières d\'appoint. Climatisation et chauffage d\'appoint disponibles.',
-  descEn: 'Double room with private bathroom and hot water, beautiful views of the mountains and valley. Typical Berber decoration with moldings, Berber rugs and accent lighting. Air conditioning and extra heating available.',
-  capacity: '2 personnes',
-  capacityEn: '2 persons',
-  features: [
-  { fr: 'Salle de bain privative', en: 'Private bathroom' },
-  { fr: 'Eau chaude', en: 'Hot water' },
-  { fr: 'Vue montagne', en: 'Mountain view' },
-  { fr: 'Climatisation', en: 'Air conditioning' },
-  { fr: 'Décoration berbère', en: 'Berber decoration' },
-  { fr: 'Chauffage d\'appoint', en: 'Extra heating' },
-  { fr: 'Wi-Fi', en: 'Wi-Fi' }],
-
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_12c1828b7-1773118932479.png",
-  imageAlt: 'Chambre double lumineuse avec lit double, fenêtres panoramiques vue gorges Dadès, décoration marocaine authentique',
-  note: null
-},
-{
-  id: 'quadruple',
-  nameFr: 'Chambre Quadruple',
-  nameEn: 'Quadruple Room',
-  descFr: 'Chambre quadruple avec salle de bain privative et eau chaude, belle vue sur les gorges et la vallée du Dadès. Décoration berbère typique avec moulures, tapis berbères et lumières d\'appoint. Chauffage d\'appoint pour les nuits fraîches.',
-  descEn: 'Quadruple room with private bathroom and hot water, beautiful views of the gorges and Dadès valley. Typical Berber decoration with moldings, Berber rugs and accent lighting. Extra heating for cool nights.',
-  capacity: '4 personnes',
-  capacityEn: '4 persons',
-  features: [
-  { fr: 'Salle de bain privative', en: 'Private bathroom' },
-  { fr: 'Eau chaude', en: 'Hot water' },
-  { fr: 'Vue gorges', en: 'Gorge view' },
-  { fr: 'Décoration berbère', en: 'Berber decoration' },
-  { fr: 'Tapis berbères', en: 'Berber rugs' },
-  { fr: 'Chauffage d\'appoint', en: 'Extra heating' },
-  { fr: 'Wi-Fi', en: 'Wi-Fi' }],
-
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_49fe30a82-1791197401203.png",
-  imageAlt: 'Grande chambre quadruple avec quatre lits, décoration berbère authentique et vue panoramique sur les gorges du Dadès',
-  note: null
-},
-{
-  id: 'suite',
-  nameFr: 'Suite 4 Personnes',
-  nameEn: 'Suite (4 persons)',
-  descFr: 'Notre nouvelle suite quadruple propose une décoration berbère raffinée et tous les aménagements nécessaires pour un séjour confortable. Une expérience authentique et élégante au cœur des Gorges du Dadès.',
-  descEn: 'Our new quadruple suite offers refined Berber decoration and all the amenities needed for a comfortable stay. An authentic and elegant experience in the heart of the Dadès Gorges.',
-  capacity: '4 personnes',
-  capacityEn: '4 persons',
-  features: [
-  { fr: 'Salle de bain privative', en: 'Private bathroom' },
-  { fr: 'Eau chaude', en: 'Hot water' },
-  { fr: 'Vue montagne', en: 'Mountain view' },
-  { fr: 'Décoration berbère raffinée', en: 'Refined Berber decoration' },
-  { fr: 'Climatisation', en: 'Air conditioning' },
-  { fr: 'Chauffage d\'appoint', en: 'Extra heating' },
-  { fr: 'Wi-Fi', en: 'Wi-Fi' }],
-
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1cf78b66d-1784052318574.png",
-  imageAlt: 'Suite luxueuse avec décoration berbère traditionnelle raffinée, tapis tissés à la main et vue spectaculaire sur montagnes',
-  note: null
-}];
+{ id: 'double', nameFr: 'Chambre Double', nameEn: 'Double Room', descFr: 'Chambre avec un grand lit, salle de bain privative et décoration berbère.', descEn: 'Room with a double bed, private bathroom and Berber decoration.',
+  capacity: '2 personnes', capacityEn: '2 persons', features: [{ fr: 'Salle de bain privée', en: 'Private bathroom' }, { fr: 'Eau chaude', en: 'Hot water' }, { fr: 'Décoration berbère', en: 'Berber decoration' }, { fr: 'Wi-Fi', en: 'Wi-Fi' }],
+  image: '/assets/images/rooms/double-1.jpg', gallery: ['/assets/images/rooms/double-1.jpg', '/assets/images/rooms/double-2.jpg', '/assets/images/rooms/double-3.jpg'], imageAlt: 'Chambre Double', note: null },
+{ id: 'twin', nameFr: 'Chambre Twin', nameEn: 'Twin Room', descFr: 'Chambre avec deux lits simples, salle de bain privative et décoration berbère.', descEn: 'Room with two single beds, private bathroom and Berber decoration.',
+  capacity: '2 personnes', capacityEn: '2 persons', features: [{ fr: 'Salle de bain privée', en: 'Private bathroom' }, { fr: 'Eau chaude', en: 'Hot water' }, { fr: 'Décoration berbère', en: 'Berber decoration' }, { fr: 'Wi-Fi', en: 'Wi-Fi' }],
+  image: '/assets/images/rooms/twin-1.jpg', gallery: ['/assets/images/rooms/twin-1.jpg', '/assets/images/rooms/twin-2.jpg', '/assets/images/rooms/twin-3.jpg', '/assets/images/rooms/twin-4.jpg'], imageAlt: 'Chambre Twin', note: null },
+{ id: 'quadruple', nameFr: 'Chambre Quadruple', nameEn: 'Quadruple Room', descFr: 'Chambre pour quatre personnes, salle de bain privative et décoration berbère.', descEn: 'Room for four, private bathroom and Berber decoration.',
+  capacity: '4 personnes', capacityEn: '4 persons', features: [{ fr: 'Salle de bain privée', en: 'Private bathroom' }, { fr: 'Eau chaude', en: 'Hot water' }, { fr: 'Décoration berbère', en: 'Berber decoration' }, { fr: 'Wi-Fi', en: 'Wi-Fi' }],
+  image: '/assets/images/rooms/quadruple-1.jpg', gallery: ['/assets/images/rooms/quadruple-1.jpg', '/assets/images/rooms/quadruple-2.jpg', '/assets/images/rooms/quadruple-3.jpg', '/assets/images/rooms/quadruple-4.jpg'], imageAlt: 'Chambre Quadruple', note: { fr: 'Enfants de 2 à 12 ans : 200 Dh/enfant en demi-pension', en: 'Children 2 to 12 years: 200 Dh/child half board' } },
+{ id: 'suite-balcon', nameFr: 'Suite avec Balcon', nameEn: 'Suite with Balcony', descFr: 'Suite avec salle de bain privative et balcon ouvert sur la vallée.', descEn: 'Suite with private bathroom and a balcony over the valley.',
+  capacity: 'Balcon', capacityEn: 'Balcony', features: [{ fr: 'Balcon', en: 'Balcony' }, { fr: 'Salle de bain privée', en: 'Private bathroom' }, { fr: 'Eau chaude', en: 'Hot water' }, { fr: 'Décoration berbère', en: 'Berber decoration' }, { fr: 'Wi-Fi', en: 'Wi-Fi' }],
+  image: '/assets/images/rooms/suite-balcon-1.jpg', gallery: ['/assets/images/rooms/suite-balcon-1.jpg', '/assets/images/rooms/suite-balcon-2.jpg', '/assets/images/rooms/suite-balcon-3.jpg', '/assets/images/rooms/suite-balcon-4.jpg', '/assets/images/rooms/suite-balcon-5.jpg'], imageAlt: 'Suite avec Balcon', note: null },
+{ id: 'suite', nameFr: 'Suite', nameEn: 'Suite', descFr: 'Suite spacieuse avec plusieurs couchages et décoration berbère.', descEn: 'Spacious suite with several beds and Berber decoration.',
+  capacity: 'Suite', capacityEn: 'Suite', features: [{ fr: 'Salle de bain privée', en: 'Private bathroom' }, { fr: 'Eau chaude', en: 'Hot water' }, { fr: 'Décoration berbère', en: 'Berber decoration' }, { fr: 'Wi-Fi', en: 'Wi-Fi' }],
+  image: '/assets/images/rooms/suite-1.jpg', gallery: ['/assets/images/rooms/suite-1.jpg', '/assets/images/rooms/suite-2.jpg', '/assets/images/rooms/suite-3.jpg'], imageAlt: 'Suite', note: null }];
 
 
 export default function RoomsClient() {
   const [lang, setLang] = useState<'fr' | 'en'>('fr');
+  const [picked, setPicked] = useState<Record<string, string>>({});
   const t = (fr: string, en: string) => lang === 'fr' ? fr : en;
 
   return (
@@ -145,9 +77,9 @@ export default function RoomsClient() {
             className={`grid grid-cols-1 lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
             
               {/* Image */}
-              <div className={`relative rounded-2xl overflow-hidden h-72 md:h-96 group ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+              <div className={`relative rounded-2xl overflow-hidden h-72 md:h-96 group lg:row-start-1 ${i % 2 === 1 ? 'lg:col-start-2' : 'lg:col-start-1'}`}>
                 <AppImage
-                src={room.image}
+                src={picked[room.id] || room.image}
                 alt={room.imageAlt}
                 width={700}
                 height={500}
@@ -158,8 +90,17 @@ export default function RoomsClient() {
                 </div>
               </div>
 
+              <div className={`flex gap-2 overflow-x-auto lg:row-start-2 ${i % 2 === 1 ? 'lg:col-start-2' : ''}`}>
+                {room.gallery.map((src, n) =>
+                <button key={src} type="button" onClick={() => setPicked((p) => ({ ...p, [room.id]: src }))}
+                  aria-label={`${t(room.nameFr, room.nameEn)} ${n + 1}`} className="shrink-0 rounded-lg overflow-hidden border border-border">
+                    <AppImage src={src} alt="" width={96} height={72} className="w-24 h-[72px] object-cover" />
+                  </button>
+                )}
+              </div>
+
               {/* Content */}
-              <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
+              <div className={`lg:row-start-1 ${i % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-2'}`}>
                 <h2 className="font-display text-3xl md:text-4xl text-foreground mb-4">
                   {t(room.nameFr, room.nameEn)}
                 </h2>

@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import BookingBar from '@/components/BookingBar';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import AppImage from '@/components/ui/AppImage';
 import { AUBERGE_CONFIG, getWhatsAppUrl } from '@/lib/config';
@@ -22,10 +23,11 @@ type FormData = {
 type FormErrors = Partial<Record<keyof FormData, string>>;
 
 const roomTypes = [
-{ fr: 'Chambre Familiale', en: 'Family Room' },
 { fr: 'Chambre Double', en: 'Double Room' },
+{ fr: 'Chambre Twin', en: 'Twin Room' },
 { fr: 'Chambre Quadruple', en: 'Quadruple Room' },
-{ fr: 'Suite 4 Personnes', en: 'Suite (4 persons)' },
+{ fr: 'Suite avec Balcon', en: 'Suite with Balcony' },
+{ fr: 'Suite', en: 'Suite' },
 { fr: 'Pas de préférence', en: 'No preference' }];
 
 
@@ -58,12 +60,12 @@ export default function ReservationClient() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    setSubmitting(true);
-    // Simulate async send (no real backend)
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-    }, 1200);
+    // Pas de backend : la demande part sur WhatsApp
+    const f = formData;
+    window.open(getWhatsAppUrl(
+      `Demande de réservation\nNom: ${f.nom}\nEmail: ${f.email}\nTél: ${f.telephone}\nArrivée: ${f.arrivee}\nDépart: ${f.depart}\nAdultes: ${f.adultes}, Enfants: ${f.enfants}, Chambres: ${f.chambres}\nType: ${f.typeChambre}\n${f.message}`
+    ), '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -103,6 +105,10 @@ export default function ReservationClient() {
           </p>
         </div>
       </section>
+
+      <div className="container-wide pt-10">
+        <BookingBar lang={lang} />
+      </div>
 
       <section className="section-padding">
         <div className="container-wide max-w-5xl mx-auto">
