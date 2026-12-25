@@ -32,7 +32,9 @@ const activities = [
   highlight: true,
   highlightFr: '1 min à pied de l\'auberge',
   highlightEn: '1 min walk from the lodge',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_428825ff5-1791197402112.png",
+  image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Patte_de_singes%2C_Gorges_du_Dad%C3%A8s.jpg/1920px-Patte_de_singes%2C_Gorges_du_Dad%C3%A8s.jpg',
+  credit: 'Amine Bahdod, CC BY-SA 4.0',
+  creditUrl: 'https://commons.wikimedia.org/wiki/File:Patte_de_singes%2C_Gorges_du_Dad%C3%A8s.jpg',
   imageAlt: 'Formations rocheuses spectaculaires des Monkey Fingers dans les Gorges du Dadès, roches rouges sculptées par l\'érosion',
   priceFr: null,
   priceEn: null
@@ -77,7 +79,9 @@ const activities = [
   highlight: false,
   highlightFr: 'Villages & palmeraies',
   highlightEn: 'Villages & palm groves',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1232d3f74-1777503442126.png",
+  image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Gorges_de_Dad%C3%A8s.jpg/1920px-Gorges_de_Dad%C3%A8s.jpg',
+  credit: 'Olivier Flambeau, CC BY-SA 4.0',
+  creditUrl: 'https://commons.wikimedia.org/wiki/File:Gorges_de_Dad%C3%A8s.jpg',
   imageAlt: 'Vue aérienne de la vallée du Dadès avec palmeraies verdoyantes, village berbère en pisé et montagnes de l\'Atlas en arrière-plan',
   priceFr: null,
   priceEn: null
@@ -194,6 +198,12 @@ export default function HikesClient() {
                   height={500}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 
+                  {'credit' in activity &&
+                <a href={activity.creditUrl} target="_blank" rel="noopener noreferrer"
+                  className="absolute bottom-2 right-2 z-10 bg-black/60 text-white text-xs px-2 py-1 rounded">
+                      Photo : {activity.credit}
+                    </a>
+                  }
                   {activity.highlight &&
                 <div className="absolute top-4 left-4 bg-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
                       {t('À ne pas manquer', 'Must see')}
