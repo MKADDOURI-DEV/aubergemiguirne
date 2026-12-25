@@ -52,7 +52,7 @@ export default function Header({ lang = 'fr', onLangChange }: HeaderProps) {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <AppLogo
-              size={40}
+              size={48}
               className="shrink-0"
               onClick={() => {}}
             />
